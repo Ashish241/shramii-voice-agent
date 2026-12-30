@@ -44,7 +44,9 @@ On PowerShell, use `Get-Content -Raw database/tomorrows_schedule.sql | docker co
 
 ## Traces and submission files
 
-The demo saves two actual LangChain graph traces locally. The successful run confirms V10 after a grounded FAQ reply. The failure run injects an extraction outage, captures the failed model step, and shows the dispatcher handoff. To create share links in a LangSmith workspace, set `LANGSMITH_API_KEY` in the environment or `.env` and run `python demo.py --share-traces`. Only the mock inputs enter these traces. The printed links can be opened by reviewers without workspace access when public sharing is enabled.
+The [successful LangSmith trace](https://aws.smith.langchain.com/public/d981f3e4-f6dc-4d20-85fa-8c88015c7532/r) confirms V10 after a grounded FAQ reply. The [failed-extraction LangSmith trace](https://aws.smith.langchain.com/public/cc4a243a-dce7-45e9-a61a-3e3c2dd87d28/r) records an injected extraction outage and the resulting dispatcher handoff. Both use mock data.
+
+To create your own share links, set `LANGSMITH_API_KEY` and your region’s `LANGSMITH_ENDPOINT` in the environment or `.env`, then run `python demo.py --share-traces`.
 
 - [Agent flow diagram](docs/agent-flow.svg)
 - [Three-minute demo video](https://github.com/Ashish241/shramii-voice-agent/releases/download/v1.0.0/repair-visit-demo.mp4)

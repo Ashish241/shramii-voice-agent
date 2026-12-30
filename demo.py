@@ -5,11 +5,13 @@ from datetime import date, datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
+from time import sleep
 from uuid import uuid4
 
 from dotenv import load_dotenv
 from langchain_core.tracers.context import collect_runs
 from langsmith import Client, tracing_context
+from langsmith.utils import LangSmithNotFoundError
 
 from agent import FOLLOWUP, IVR, build_graph
 from extraction import DATA
@@ -74,13 +76,14 @@ def replay(fixture: dict, hosted: bool = False) -> tuple[list[dict], list[dict],
     return calls, [schedule[key] for key in sorted(schedule)], remaining
 
 
-def trace_pair(fixture: dict, publish: bool = False) -> dict:
+def trace_pair(fixture: dict, publish: bool = False, labels=("successful", "failed")) -> dict:
     client = Client() if publish else None
     project = os.getenv("LANGSMITH_PROJECT") or "shramii-voice-agent"
     technicians = [item["id"] for item in fixture["technicians"]]
     visit = fixture["visits"][-1]
     result = {}
-    for label, fail in (("successful", False), ("failed", True)):
+    for label in labels:
+        fail = label == "failed"
         run_id = uuid4()
         with tracing_context(enabled=publish, client=client, project_name=project), collect_runs() as collected:
             state = run_call(build_graph(fail_extraction=fail), visit, [], technicians,
@@ -103,8 +106,18 @@ def trace_pair(fixture: dict, publish: bool = False) -> dict:
         }
         if client:
             client.flush()
-            client.read_run(run_id)
-            result[label]["share_url"] = client.share_run(run_id)
+            # Run ingestion is asynchronous even after the client flushes its queue.
+            for delay in (1, 2, 4, 8, 0):
+                try:
+                    saved_run = client.read_run(run_id)
+                    result[label]["share_url"] = client.share_run(
+                        run_id, session_id=saved_run.session_id, trace_id=saved_run.trace_id,
+                    )
+                    break
+                except LangSmithNotFoundError:
+                    if not delay:
+                        raise
+                    sleep(delay)
     return result
 
 
