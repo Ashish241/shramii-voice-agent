@@ -1,0 +1,274 @@
+{
+  "status": "failed",
+  "run_id": "206688f3-60ae-4444-9825-ca2730faae39",
+  "decision": {
+    "action": "extraction_error",
+    "reason": "Structured extraction failed and needs manual review.",
+    "status": "held",
+    "human": true,
+    "priority": "normal",
+    "technician": null,
+    "slot": null,
+    "suppress_calls": false
+  },
+  "error": "RuntimeError",
+  "trace": {
+    "id": "206688f3-60ae-4444-9825-ca2730faae39",
+    "name": "Failed mock call",
+    "start_time": "2026-12-30T17:31:00.857623Z",
+    "run_type": "chain",
+    "end_time": "2026-12-30T17:31:00.864430Z",
+    "extra": {
+      "metadata": {
+        "ls_integration": "langgraph"
+      }
+    },
+    "events": [
+      {
+        "name": "start",
+        "time": "2026-12-30T17:31:00.857623Z"
+      },
+      {
+        "name": "end",
+        "time": "2026-12-30T17:31:00.864430Z"
+      }
+    ],
+    "inputs": {
+      "visit": {
+        "id": "V10",
+        "customer": "C10",
+        "technician": "T2",
+        "slot": "16:00",
+        "key": "1",
+        "replies": [
+          "What is the inspection fee?",
+          "Dryer won't start; near the post office; 16:00"
+        ]
+      },
+      "schedule": [],
+      "technicians": [
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    "outputs": {
+      "visit": {
+        "id": "V10",
+        "customer": "C10",
+        "technician": "T2",
+        "slot": "16:00",
+        "key": "1",
+        "replies": [
+          "What is the inspection fee?",
+          "Dryer won't start; near the post office; 16:00"
+        ]
+      },
+      "schedule": [],
+      "technicians": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "outcome": "confirm",
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "Pressed 1"
+        },
+        {
+          "speaker": "agent",
+          "text": "Thanks. Let's confirm the visit details."
+        },
+        {
+          "speaker": "agent",
+          "text": "Please tell me the appliance problem, a nearby landmark, and your preferred time (10:00, 12:00, 14:00, or 16:00). हिंदी या English में जवाब दें।"
+        },
+        {
+          "speaker": "customer",
+          "text": "What is the inspection fee?"
+        },
+        {
+          "speaker": "agent",
+          "text": "The inspection fee is ₹299. The technician quotes parts and labour after inspection."
+        },
+        {
+          "speaker": "customer",
+          "text": "Dryer won't start; near the post office; 16:00"
+        },
+        {
+          "speaker": "agent",
+          "text": "A dispatcher will review the details you provided."
+        }
+      ],
+      "answers": [
+        {
+          "question": "What is the inspection fee?",
+          "answer": "The inspection fee is ₹299. The technician quotes parts and labour after inspection.",
+          "source": "inspection-fee"
+        }
+      ],
+      "details": {
+        "language": "en",
+        "problem": "Dryer won't start",
+        "landmark": "near the post office",
+        "preferred_slot": "16:00",
+        "vague_time": false,
+        "unavailable": false,
+        "urgent": false,
+        "do_not_call": false
+      },
+      "detail_error": "RuntimeError",
+      "decision": {
+        "action": "extraction_error",
+        "reason": "Structured extraction failed and needs manual review.",
+        "status": "held",
+        "human": true,
+        "priority": "normal",
+        "technician": null,
+        "slot": null,
+        "suppress_calls": false
+      },
+      "handoff": {
+        "visit_id": "V10",
+        "customer_id": "C10",
+        "queue": "repair-dispatch",
+        "status": "open",
+        "priority": "normal",
+        "reason": "Structured extraction failed and needs manual review.",
+        "suppress_calls": false
+      }
+    },
+    "tags": [
+      "mock-data",
+      "failed"
+    ],
+    "attachments": {},
+    "session_name": "default",
+    "dotted_order": "20261230T173100857623Z206688f3-60ae-4444-9825-ca2730faae39",
+    "trace_id": "206688f3-60ae-4444-9825-ca2730faae39",
+    "dangerously_allow_filesystem": false
+  },
+  "child_runs": [
+    {
+      "id": "01a2c801-577a-7775-9e1f-dcb57353e17c",
+      "name": "Retrieve FAQ passage",
+      "start_time": "2026-12-30T17:31:00.858635Z",
+      "run_type": "chain",
+      "end_time": "2026-12-30T17:31:00.858869Z",
+      "extra": {
+        "metadata": {
+          "ls_integration": "langgraph",
+          "langgraph_step": 2,
+          "langgraph_node": "detail",
+          "langgraph_triggers": [
+            "branch:to:detail"
+          ],
+          "langgraph_path": [
+            "__pregel_pull",
+            "detail"
+          ],
+          "langgraph_checkpoint_ns": "detail:511d5b65-0184-6bab-020a-4e25ac26e654",
+          "checkpoint_ns": "detail:511d5b65-0184-6bab-020a-4e25ac26e654"
+        }
+      },
+      "events": [
+        {
+          "name": "start",
+          "time": "2026-12-30T17:31:00.858635Z"
+        },
+        {
+          "name": "end",
+          "time": "2026-12-30T17:31:00.858869Z"
+        }
+      ],
+      "inputs": {
+        "input": "What is the inspection fee?"
+      },
+      "outputs": {
+        "output": [
+          {
+            "id": "inspection-fee",
+            "metadata": {
+              "id": "inspection-fee",
+              "match": [
+                "inspection fee",
+                "inspection charge",
+                "diagnostic fee",
+                "diagnostic charge",
+                "जांच शुल्क",
+                "जाँच शुल्क"
+              ],
+              "en": "The inspection fee is ₹299. The technician quotes parts and labour after inspection.",
+              "hi": "जाँच शुल्क ₹299 है। तकनीशियन जाँच के बाद पुर्ज़ों और मज़दूरी की कीमत बताएगा।"
+            },
+            "page_content": "The inspection fee is ₹299. The technician quotes parts and labour after inspection.",
+            "type": "Document"
+          }
+        ]
+      },
+      "tags": [
+        "seq:step:1",
+        "failed",
+        "mock-data"
+      ],
+      "attachments": {},
+      "session_name": "default",
+      "dotted_order": "20261230T173100858635Z01a2c801-577a-7775-9e1f-dcb57353e17c",
+      "trace_id": "01a2c801-577a-7775-9e1f-dcb57353e17c",
+      "dangerously_allow_filesystem": false
+    },
+    {
+      "id": "01a2c801-577b-7178-ba94-99ee50ca7241",
+      "name": "Simulated extraction outage",
+      "start_time": "2026-12-30T17:31:00.859072Z",
+      "run_type": "chain",
+      "end_time": "2026-12-30T17:31:00.863354Z",
+      "extra": {
+        "metadata": {
+          "ls_integration": "langgraph",
+          "langgraph_step": 2,
+          "langgraph_node": "detail",
+          "langgraph_triggers": [
+            "branch:to:detail"
+          ],
+          "langgraph_path": [
+            "__pregel_pull",
+            "detail"
+          ],
+          "langgraph_checkpoint_ns": "detail:511d5b65-0184-6bab-020a-4e25ac26e654",
+          "checkpoint_ns": "detail:511d5b65-0184-6bab-020a-4e25ac26e654"
+        }
+      },
+      "error": "RuntimeError('Simulated extraction service outage')Traceback (most recent call last):\n\n\n  File \"C:\\My Projects\\mobile-app-assesment\\shramii-voice-agent\\.venv\\Lib\\site-packages\\langchain_core\\runnables\\base.py\", line 2358, in _call_with_config\n    context.run(\n    ~~~~~~~~~~~^\n        call_func_with_variable_args,  # type: ignore[arg-type]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<4 lines>...\n        **kwargs,\n        ^^^^^^^^^\n    ),\n    ^\n\n\n  File \"C:\\My Projects\\mobile-app-assesment\\shramii-voice-agent\\.venv\\Lib\\site-packages\\langchain_core\\runnables\\config.py\", line 526, in call_func_with_variable_args\n    return func(input, **kwargs)  # type: ignore[call-arg]\n\n\n  File \"C:\\My Projects\\mobile-app-assesment\\shramii-voice-agent\\.venv\\Lib\\site-packages\\langchain_core\\runnables\\base.py\", line 5200, in _invoke\n    output = call_func_with_variable_args(\n        self.func, input_, config, run_manager, **kwargs\n    )\n\n\n  File \"C:\\My Projects\\mobile-app-assesment\\shramii-voice-agent\\.venv\\Lib\\site-packages\\langchain_core\\runnables\\config.py\", line 526, in call_func_with_variable_args\n    return func(input, **kwargs)  # type: ignore[call-arg]\n\n\n  File \"C:\\My Projects\\mobile-app-assesment\\shramii-voice-agent\\agent.py\", line 159, in simulated_outage\n    raise RuntimeError(\"Simulated extraction service outage\")\n\n\nRuntimeError: Simulated extraction service outage",
+      "events": [
+        {
+          "name": "start",
+          "time": "2026-12-30T17:31:00.859072Z"
+        },
+        {
+          "name": "error",
+          "time": "2026-12-30T17:31:00.863354Z"
+        }
+      ],
+      "inputs": {
+        "reply": "Dryer won't start; near the post office; 16:00"
+      },
+      "outputs": {},
+      "tags": [
+        "seq:step:1",
+        "failed",
+        "mock-data"
+      ],
+      "attachments": {},
+      "session_name": "default",
+      "dotted_order": "20261230T173100859072Z01a2c801-577b-7178-ba94-99ee50ca7241",
+      "trace_id": "01a2c801-577b-7178-ba94-99ee50ca7241",
+      "dangerously_allow_filesystem": false
+    }
+  ]
+}

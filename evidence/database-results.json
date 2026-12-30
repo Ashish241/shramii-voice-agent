@@ -1,0 +1,251 @@
+{
+  "sql_schedule": [
+    {
+      "technician": "Asha",
+      "slot": "10:00",
+      "customer_id": "C01",
+      "status": "held",
+      "booking": "V01",
+      "reason": "The supplied key is outside the supported 1–3 menu."
+    },
+    {
+      "technician": "Asha",
+      "slot": "12:00",
+      "customer_id": "C11",
+      "status": "waitlist",
+      "booking": "W01",
+      "reason": "Highest-ranked available waitlist customer who preapproved 12:00."
+    },
+    {
+      "technician": "Asha",
+      "slot": "14:00",
+      "customer_id": "C04",
+      "status": "held",
+      "booking": "V04",
+      "reason": "Customer did not provide one exact offered time."
+    },
+    {
+      "technician": "Asha",
+      "slot": "16:00",
+      "customer_id": "C09",
+      "status": "scheduled",
+      "booking": "V09",
+      "reason": "Customer provided all details and selected the existing time."
+    },
+    {
+      "technician": "Kabir",
+      "slot": "10:00",
+      "customer_id": "C02",
+      "status": "held",
+      "booking": "V02",
+      "reason": "There was no answer, so the visit is unconfirmed."
+    },
+    {
+      "technician": "Kabir",
+      "slot": "14:00",
+      "customer_id": "C12",
+      "status": "waitlist",
+      "booking": "W02",
+      "reason": "Highest-ranked available waitlist customer who preapproved 14:00."
+    },
+    {
+      "technician": "Kabir",
+      "slot": "16:00",
+      "customer_id": "C10",
+      "status": "scheduled",
+      "booking": "V10",
+      "reason": "Customer provided all details and selected the existing time."
+    },
+    {
+      "technician": "Meera",
+      "slot": "10:00",
+      "customer_id": "C07",
+      "status": "held",
+      "booking": "V07",
+      "reason": "The customer's question has no matching FAQ or price entry."
+    },
+    {
+      "technician": "Meera",
+      "slot": "12:00",
+      "customer_id": "C05",
+      "status": "held",
+      "booking": "V05",
+      "reason": "All technicians are reserved at 10:00."
+    },
+    {
+      "technician": "Meera",
+      "slot": "14:00",
+      "customer_id": "C08",
+      "status": "held",
+      "booking": "V08",
+      "reason": "Customer opted out. Review the visit without an automated callback."
+    }
+  ],
+  "mongo_handoffs": [
+    {
+      "_id": "2026-12-31:V01",
+      "handoff": {
+        "queue": "repair-dispatch",
+        "reason": "The supplied key is outside the supported 1–3 menu.",
+        "status": "open",
+        "priority": "normal",
+        "visit_id": "V01",
+        "customer_id": "C01",
+        "suppress_calls": false
+      }
+    },
+    {
+      "_id": "2026-12-31:V02",
+      "handoff": {
+        "queue": "repair-dispatch",
+        "reason": "There was no answer, so the visit is unconfirmed.",
+        "status": "open",
+        "priority": "normal",
+        "visit_id": "V02",
+        "customer_id": "C02",
+        "suppress_calls": false
+      }
+    },
+    {
+      "_id": "2026-12-31:V03",
+      "handoff": {
+        "queue": "repair-dispatch",
+        "reason": "Customer says they will be away, overriding the keypad response.",
+        "status": "open",
+        "priority": "normal",
+        "visit_id": "V03",
+        "customer_id": "C03",
+        "suppress_calls": false
+      }
+    },
+    {
+      "_id": "2026-12-31:V04",
+      "handoff": {
+        "queue": "repair-dispatch",
+        "reason": "Customer did not provide one exact offered time.",
+        "status": "open",
+        "priority": "normal",
+        "visit_id": "V04",
+        "customer_id": "C04",
+        "suppress_calls": false
+      }
+    },
+    {
+      "_id": "2026-12-31:V05",
+      "handoff": {
+        "queue": "repair-dispatch",
+        "reason": "All technicians are reserved at 10:00.",
+        "status": "open",
+        "priority": "normal",
+        "visit_id": "V05",
+        "customer_id": "C05",
+        "suppress_calls": false
+      }
+    },
+    {
+      "_id": "2026-12-31:V06",
+      "handoff": {
+        "queue": "repair-dispatch",
+        "reason": "Customer reported a potential appliance hazard.",
+        "status": "open",
+        "priority": "urgent",
+        "visit_id": "V06",
+        "customer_id": "C06",
+        "suppress_calls": false
+      }
+    },
+    {
+      "_id": "2026-12-31:V07",
+      "handoff": {
+        "queue": "repair-dispatch",
+        "reason": "The customer's question has no matching FAQ or price entry.",
+        "status": "open",
+        "priority": "normal",
+        "visit_id": "V07",
+        "customer_id": "C07",
+        "suppress_calls": false
+      }
+    },
+    {
+      "_id": "2026-12-31:V08",
+      "handoff": {
+        "queue": "repair-dispatch",
+        "reason": "Customer opted out. Review the visit without an automated callback.",
+        "status": "open",
+        "priority": "normal",
+        "visit_id": "V08",
+        "customer_id": "C08",
+        "suppress_calls": true
+      }
+    }
+  ],
+  "mongo_document": {
+    "_id": "2026-12-31:V06",
+    "details": {
+      "urgent": true,
+      "problem": "There is a burning smell from the appliance",
+      "landmark": null,
+      "language": "en",
+      "vague_time": false,
+      "do_not_call": false,
+      "unavailable": false,
+      "preferred_slot": null
+    },
+    "handoff": {
+      "queue": "repair-dispatch",
+      "reason": "Customer reported a potential appliance hazard.",
+      "status": "open",
+      "priority": "urgent",
+      "visit_id": "V06",
+      "customer_id": "C06",
+      "suppress_calls": false
+    },
+    "decision": {
+      "slot": null,
+      "human": true,
+      "action": "urgent_handoff",
+      "reason": "Customer reported a potential appliance hazard.",
+      "status": "released",
+      "priority": "urgent",
+      "technician": null,
+      "suppress_calls": false
+    },
+    "visit_id": "V06",
+    "transcript": [
+      {
+        "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "speaker": "agent"
+      },
+      {
+        "text": "Pressed 1",
+        "speaker": "customer"
+      },
+      {
+        "text": "Thanks. Let's confirm the visit details.",
+        "speaker": "agent"
+      },
+      {
+        "text": "Please tell me the appliance problem, a nearby landmark, and your preferred time (10:00, 12:00, 14:00, or 16:00). हिंदी या English में जवाब दें।",
+        "speaker": "agent"
+      },
+      {
+        "text": "There is a burning smell from the appliance",
+        "speaker": "customer"
+      },
+      {
+        "text": "Stop using the appliance if you can do so safely. I’m escalating this for urgent review.",
+        "speaker": "agent"
+      }
+    ],
+    "customer_id": "C06",
+    "faq_answers": [],
+    "graph_nodes": [
+      "calling",
+      "detail",
+      "decision",
+      "human_handoff"
+    ],
+    "call_outcome": "confirm",
+    "service_date": "2026-12-31"
+  }
+}

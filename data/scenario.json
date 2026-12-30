@@ -1,0 +1,25 @@
+{
+  "technicians": [
+    {"id": "T1", "name": "Asha"},
+    {"id": "T2", "name": "Kabir"},
+    {"id": "T3", "name": "Meera"}
+  ],
+  "visits": [
+    {"id":"V01","customer":"C01","technician":"T1","slot":"10:00","key":"7","replies":[]},
+    {"id":"V02","customer":"C02","technician":"T2","slot":"10:00","key":null,"replies":[]},
+    {"id":"V03","customer":"C03","technician":"T1","slot":"12:00","key":"1","replies":["Actually, I will not be home"]},
+    {"id":"V04","customer":"C04","technician":"T1","slot":"14:00","key":"3","replies":["Fridge not cooling; near the library; Come sometime after lunch, maybe"]},
+    {"id":"V05","customer":"C05","technician":"T3","slot":"12:00","key":"3","replies":["Washer won't drain; near the market; 10:00"]},
+    {"id":"V06","customer":"C06","technician":"T2","slot":"14:00","key":"1","replies":["There is a burning smell from the appliance"]},
+    {"id":"V07","customer":"C07","technician":"T3","slot":"10:00","key":"1","replies":["How much will the repair cost?"]},
+    {"id":"V08","customer":"C08","technician":"T3","slot":"14:00","key":"1","replies":["Do not call me again"]},
+    {"id":"V09","customer":"C09","technician":"T1","slot":"16:00","key":"1","replies":["फ्रिज ठंडा नहीं कर रहा; स्कूल के पास; शाम 4 बजे"]},
+    {"id":"V10","customer":"C10","technician":"T2","slot":"16:00","key":"1","replies":["What is the inspection fee?","Dryer won't start; near the post office; 16:00"]}
+  ],
+  "waiting": [
+    {"id":"W01","customer":"C11","rank":1,"slots":["12:00"],"preapproved":true},
+    {"id":"W02","customer":"C12","rank":2,"slots":["14:00"],"preapproved":true},
+    {"id":"W03","customer":"C13","rank":3,"slots":["16:00"],"preapproved":true},
+    {"id":"W04","customer":"C14","rank":4,"slots":["12:00","14:00"],"preapproved":true}
+  ]
+}

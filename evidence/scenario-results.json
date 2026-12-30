@@ -1,0 +1,756 @@
+{
+  "service_date": "2026-12-31",
+  "calls": [
+    {
+      "_id": "2026-12-31:V01",
+      "service_date": "2026-12-31",
+      "visit_id": "V01",
+      "customer_id": "C01",
+      "call_outcome": "wrong_key",
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "Pressed 7"
+        },
+        {
+          "speaker": "agent",
+          "text": "That key is invalid. A dispatcher will review the visit."
+        }
+      ],
+      "details": null,
+      "faq_answers": [],
+      "decision": {
+        "action": "invalid_key",
+        "reason": "The supplied key is outside the supported 1–3 menu.",
+        "status": "held",
+        "human": true,
+        "priority": "normal",
+        "technician": null,
+        "slot": null,
+        "suppress_calls": false
+      },
+      "handoff": {
+        "visit_id": "V01",
+        "customer_id": "C01",
+        "queue": "repair-dispatch",
+        "status": "open",
+        "priority": "normal",
+        "reason": "The supplied key is outside the supported 1–3 menu.",
+        "suppress_calls": false
+      },
+      "graph_nodes": [
+        "calling",
+        "decision",
+        "human_handoff"
+      ]
+    },
+    {
+      "_id": "2026-12-31:V02",
+      "service_date": "2026-12-31",
+      "visit_id": "V02",
+      "customer_id": "C02",
+      "call_outcome": "no_answer",
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "system",
+          "text": "No answer"
+        },
+        {
+          "speaker": "system",
+          "text": "No answer. A dispatcher will review the visit."
+        }
+      ],
+      "details": null,
+      "faq_answers": [],
+      "decision": {
+        "action": "unreachable",
+        "reason": "There was no answer, so the visit is unconfirmed.",
+        "status": "held",
+        "human": true,
+        "priority": "normal",
+        "technician": null,
+        "slot": null,
+        "suppress_calls": false
+      },
+      "handoff": {
+        "visit_id": "V02",
+        "customer_id": "C02",
+        "queue": "repair-dispatch",
+        "status": "open",
+        "priority": "normal",
+        "reason": "There was no answer, so the visit is unconfirmed.",
+        "suppress_calls": false
+      },
+      "graph_nodes": [
+        "calling",
+        "decision",
+        "human_handoff"
+      ]
+    },
+    {
+      "_id": "2026-12-31:V03",
+      "service_date": "2026-12-31",
+      "visit_id": "V03",
+      "customer_id": "C03",
+      "call_outcome": "confirm",
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "Pressed 1"
+        },
+        {
+          "speaker": "agent",
+          "text": "Thanks. Let's confirm the visit details."
+        },
+        {
+          "speaker": "agent",
+          "text": "Please tell me the appliance problem, a nearby landmark, and your preferred time (10:00, 12:00, 14:00, or 16:00). हिंदी या English में जवाब दें।"
+        },
+        {
+          "speaker": "customer",
+          "text": "Actually, I will not be home"
+        },
+        {
+          "speaker": "agent",
+          "text": "We have released tomorrow’s visit. A dispatcher will review rebooking."
+        }
+      ],
+      "details": {
+        "language": "en",
+        "problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "vague_time": false,
+        "unavailable": true,
+        "urgent": false,
+        "do_not_call": false
+      },
+      "faq_answers": [],
+      "decision": {
+        "action": "availability_conflict",
+        "reason": "Customer says they will be away, overriding the keypad response.",
+        "status": "released",
+        "human": true,
+        "priority": "normal",
+        "technician": null,
+        "slot": null,
+        "suppress_calls": false
+      },
+      "handoff": {
+        "visit_id": "V03",
+        "customer_id": "C03",
+        "queue": "repair-dispatch",
+        "status": "open",
+        "priority": "normal",
+        "reason": "Customer says they will be away, overriding the keypad response.",
+        "suppress_calls": false
+      },
+      "graph_nodes": [
+        "calling",
+        "detail",
+        "decision",
+        "human_handoff"
+      ]
+    },
+    {
+      "_id": "2026-12-31:V04",
+      "service_date": "2026-12-31",
+      "visit_id": "V04",
+      "customer_id": "C04",
+      "call_outcome": "reschedule",
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "Pressed 3"
+        },
+        {
+          "speaker": "agent",
+          "text": "I can check a different time."
+        },
+        {
+          "speaker": "agent",
+          "text": "Please tell me the appliance problem, a nearby landmark, and your preferred time (10:00, 12:00, 14:00, or 16:00). हिंदी या English में जवाब दें।"
+        },
+        {
+          "speaker": "customer",
+          "text": "Fridge not cooling; near the library; Come sometime after lunch, maybe"
+        },
+        {
+          "speaker": "agent",
+          "text": "I couldn’t identify one offered time. A dispatcher will review your visit."
+        }
+      ],
+      "details": {
+        "language": "en",
+        "problem": "Fridge not cooling",
+        "landmark": "near the library",
+        "preferred_slot": null,
+        "vague_time": true,
+        "unavailable": false,
+        "urgent": false,
+        "do_not_call": false
+      },
+      "faq_answers": [],
+      "decision": {
+        "action": "unclear_time",
+        "reason": "Customer did not provide one exact offered time.",
+        "status": "held",
+        "human": true,
+        "priority": "normal",
+        "technician": null,
+        "slot": null,
+        "suppress_calls": false
+      },
+      "handoff": {
+        "visit_id": "V04",
+        "customer_id": "C04",
+        "queue": "repair-dispatch",
+        "status": "open",
+        "priority": "normal",
+        "reason": "Customer did not provide one exact offered time.",
+        "suppress_calls": false
+      },
+      "graph_nodes": [
+        "calling",
+        "detail",
+        "decision",
+        "human_handoff"
+      ]
+    },
+    {
+      "_id": "2026-12-31:V05",
+      "service_date": "2026-12-31",
+      "visit_id": "V05",
+      "customer_id": "C05",
+      "call_outcome": "reschedule",
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "Pressed 3"
+        },
+        {
+          "speaker": "agent",
+          "text": "I can check a different time."
+        },
+        {
+          "speaker": "agent",
+          "text": "Please tell me the appliance problem, a nearby landmark, and your preferred time (10:00, 12:00, 14:00, or 16:00). हिंदी या English में जवाब दें।"
+        },
+        {
+          "speaker": "customer",
+          "text": "Washer won't drain; near the market; 10:00"
+        },
+        {
+          "speaker": "agent",
+          "text": "That time is full. A dispatcher will check alternatives."
+        }
+      ],
+      "details": {
+        "language": "en",
+        "problem": "Washer won't drain",
+        "landmark": "near the market",
+        "preferred_slot": "10:00",
+        "vague_time": false,
+        "unavailable": false,
+        "urgent": false,
+        "do_not_call": false
+      },
+      "faq_answers": [],
+      "decision": {
+        "action": "slot_full",
+        "reason": "All technicians are reserved at 10:00.",
+        "status": "held",
+        "human": true,
+        "priority": "normal",
+        "technician": null,
+        "slot": null,
+        "suppress_calls": false
+      },
+      "handoff": {
+        "visit_id": "V05",
+        "customer_id": "C05",
+        "queue": "repair-dispatch",
+        "status": "open",
+        "priority": "normal",
+        "reason": "All technicians are reserved at 10:00.",
+        "suppress_calls": false
+      },
+      "graph_nodes": [
+        "calling",
+        "detail",
+        "decision",
+        "human_handoff"
+      ]
+    },
+    {
+      "_id": "2026-12-31:V06",
+      "service_date": "2026-12-31",
+      "visit_id": "V06",
+      "customer_id": "C06",
+      "call_outcome": "confirm",
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "Pressed 1"
+        },
+        {
+          "speaker": "agent",
+          "text": "Thanks. Let's confirm the visit details."
+        },
+        {
+          "speaker": "agent",
+          "text": "Please tell me the appliance problem, a nearby landmark, and your preferred time (10:00, 12:00, 14:00, or 16:00). हिंदी या English में जवाब दें।"
+        },
+        {
+          "speaker": "customer",
+          "text": "There is a burning smell from the appliance"
+        },
+        {
+          "speaker": "agent",
+          "text": "Stop using the appliance if you can do so safely. I’m escalating this for urgent review."
+        }
+      ],
+      "details": {
+        "language": "en",
+        "problem": "There is a burning smell from the appliance",
+        "landmark": null,
+        "preferred_slot": null,
+        "vague_time": false,
+        "unavailable": false,
+        "urgent": true,
+        "do_not_call": false
+      },
+      "faq_answers": [],
+      "decision": {
+        "action": "urgent_handoff",
+        "reason": "Customer reported a potential appliance hazard.",
+        "status": "released",
+        "human": true,
+        "priority": "urgent",
+        "technician": null,
+        "slot": null,
+        "suppress_calls": false
+      },
+      "handoff": {
+        "visit_id": "V06",
+        "customer_id": "C06",
+        "queue": "repair-dispatch",
+        "status": "open",
+        "priority": "urgent",
+        "reason": "Customer reported a potential appliance hazard.",
+        "suppress_calls": false
+      },
+      "graph_nodes": [
+        "calling",
+        "detail",
+        "decision",
+        "human_handoff"
+      ]
+    },
+    {
+      "_id": "2026-12-31:V07",
+      "service_date": "2026-12-31",
+      "visit_id": "V07",
+      "customer_id": "C07",
+      "call_outcome": "confirm",
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "Pressed 1"
+        },
+        {
+          "speaker": "agent",
+          "text": "Thanks. Let's confirm the visit details."
+        },
+        {
+          "speaker": "agent",
+          "text": "Please tell me the appliance problem, a nearby landmark, and your preferred time (10:00, 12:00, 14:00, or 16:00). हिंदी या English में जवाब दें।"
+        },
+        {
+          "speaker": "customer",
+          "text": "How much will the repair cost?"
+        },
+        {
+          "speaker": "agent",
+          "text": "I don't have that answer in our FAQ. I'll pass it to a colleague."
+        }
+      ],
+      "details": {
+        "language": "en",
+        "problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "vague_time": false,
+        "unavailable": false,
+        "urgent": false,
+        "do_not_call": false
+      },
+      "faq_answers": [
+        {
+          "question": "How much will the repair cost?",
+          "answer": "I don't have that answer in our FAQ. I'll pass it to a colleague.",
+          "source": null
+        }
+      ],
+      "decision": {
+        "action": "faq_gap",
+        "reason": "The customer's question has no matching FAQ or price entry.",
+        "status": "held",
+        "human": true,
+        "priority": "normal",
+        "technician": null,
+        "slot": null,
+        "suppress_calls": false
+      },
+      "handoff": {
+        "visit_id": "V07",
+        "customer_id": "C07",
+        "queue": "repair-dispatch",
+        "status": "open",
+        "priority": "normal",
+        "reason": "The customer's question has no matching FAQ or price entry.",
+        "suppress_calls": false
+      },
+      "graph_nodes": [
+        "calling",
+        "detail",
+        "decision",
+        "human_handoff"
+      ]
+    },
+    {
+      "_id": "2026-12-31:V08",
+      "service_date": "2026-12-31",
+      "visit_id": "V08",
+      "customer_id": "C08",
+      "call_outcome": "confirm",
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "Pressed 1"
+        },
+        {
+          "speaker": "agent",
+          "text": "Thanks. Let's confirm the visit details."
+        },
+        {
+          "speaker": "agent",
+          "text": "Please tell me the appliance problem, a nearby landmark, and your preferred time (10:00, 12:00, 14:00, or 16:00). हिंदी या English में जवाब दें।"
+        },
+        {
+          "speaker": "customer",
+          "text": "Do not call me again"
+        },
+        {
+          "speaker": "agent",
+          "text": "Your preference is saved. We will stop automated calls."
+        }
+      ],
+      "details": {
+        "language": "en",
+        "problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "vague_time": false,
+        "unavailable": false,
+        "urgent": false,
+        "do_not_call": true
+      },
+      "faq_answers": [],
+      "decision": {
+        "action": "do_not_call",
+        "reason": "Customer opted out. Review the visit without an automated callback.",
+        "status": "held",
+        "human": true,
+        "priority": "normal",
+        "technician": null,
+        "slot": null,
+        "suppress_calls": true
+      },
+      "handoff": {
+        "visit_id": "V08",
+        "customer_id": "C08",
+        "queue": "repair-dispatch",
+        "status": "open",
+        "priority": "normal",
+        "reason": "Customer opted out. Review the visit without an automated callback.",
+        "suppress_calls": true
+      },
+      "graph_nodes": [
+        "calling",
+        "detail",
+        "decision",
+        "human_handoff"
+      ]
+    },
+    {
+      "_id": "2026-12-31:V09",
+      "service_date": "2026-12-31",
+      "visit_id": "V09",
+      "customer_id": "C09",
+      "call_outcome": "confirm",
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "Pressed 1"
+        },
+        {
+          "speaker": "agent",
+          "text": "Thanks. Let's confirm the visit details."
+        },
+        {
+          "speaker": "agent",
+          "text": "Please tell me the appliance problem, a nearby landmark, and your preferred time (10:00, 12:00, 14:00, or 16:00). हिंदी या English में जवाब दें।"
+        },
+        {
+          "speaker": "customer",
+          "text": "फ्रिज ठंडा नहीं कर रहा; स्कूल के पास; शाम 4 बजे"
+        },
+        {
+          "speaker": "agent",
+          "text": "Your visit is confirmed for 16:00."
+        }
+      ],
+      "details": {
+        "language": "hi",
+        "problem": "फ्रिज ठंडा नहीं कर रहा",
+        "landmark": "स्कूल के पास",
+        "preferred_slot": "16:00",
+        "vague_time": false,
+        "unavailable": false,
+        "urgent": false,
+        "do_not_call": false
+      },
+      "faq_answers": [],
+      "decision": {
+        "action": "confirmed",
+        "reason": "Customer provided all details and selected the existing time.",
+        "status": "scheduled",
+        "human": false,
+        "priority": "normal",
+        "technician": "T1",
+        "slot": "16:00",
+        "suppress_calls": false
+      },
+      "handoff": null,
+      "graph_nodes": [
+        "calling",
+        "detail",
+        "decision"
+      ]
+    },
+    {
+      "_id": "2026-12-31:V10",
+      "service_date": "2026-12-31",
+      "visit_id": "V10",
+      "customer_id": "C10",
+      "call_outcome": "confirm",
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "Pressed 1"
+        },
+        {
+          "speaker": "agent",
+          "text": "Thanks. Let's confirm the visit details."
+        },
+        {
+          "speaker": "agent",
+          "text": "Please tell me the appliance problem, a nearby landmark, and your preferred time (10:00, 12:00, 14:00, or 16:00). हिंदी या English में जवाब दें।"
+        },
+        {
+          "speaker": "customer",
+          "text": "What is the inspection fee?"
+        },
+        {
+          "speaker": "agent",
+          "text": "The inspection fee is ₹299. The technician quotes parts and labour after inspection."
+        },
+        {
+          "speaker": "customer",
+          "text": "Dryer won't start; near the post office; 16:00"
+        },
+        {
+          "speaker": "agent",
+          "text": "Your visit is confirmed for 16:00."
+        }
+      ],
+      "details": {
+        "language": "en",
+        "problem": "Dryer won't start",
+        "landmark": "near the post office",
+        "preferred_slot": "16:00",
+        "vague_time": false,
+        "unavailable": false,
+        "urgent": false,
+        "do_not_call": false
+      },
+      "faq_answers": [
+        {
+          "question": "What is the inspection fee?",
+          "answer": "The inspection fee is ₹299. The technician quotes parts and labour after inspection.",
+          "source": "inspection-fee"
+        }
+      ],
+      "decision": {
+        "action": "confirmed",
+        "reason": "Customer provided all details and selected the existing time.",
+        "status": "scheduled",
+        "human": false,
+        "priority": "normal",
+        "technician": "T2",
+        "slot": "16:00",
+        "suppress_calls": false
+      },
+      "handoff": null,
+      "graph_nodes": [
+        "calling",
+        "detail",
+        "decision"
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "visit_id": "V01",
+      "customer": "C01",
+      "technician": "T1",
+      "slot": "10:00",
+      "status": "held",
+      "reason": "The supplied key is outside the supported 1–3 menu."
+    },
+    {
+      "waiting_id": "W01",
+      "customer": "C11",
+      "technician": "T1",
+      "slot": "12:00",
+      "status": "waitlist",
+      "reason": "Highest-ranked available waitlist customer who preapproved 12:00."
+    },
+    {
+      "visit_id": "V04",
+      "customer": "C04",
+      "technician": "T1",
+      "slot": "14:00",
+      "status": "held",
+      "reason": "Customer did not provide one exact offered time."
+    },
+    {
+      "visit_id": "V09",
+      "customer": "C09",
+      "technician": "T1",
+      "slot": "16:00",
+      "status": "scheduled",
+      "reason": "Customer provided all details and selected the existing time."
+    },
+    {
+      "visit_id": "V02",
+      "customer": "C02",
+      "technician": "T2",
+      "slot": "10:00",
+      "status": "held",
+      "reason": "There was no answer, so the visit is unconfirmed."
+    },
+    {
+      "waiting_id": "W02",
+      "customer": "C12",
+      "technician": "T2",
+      "slot": "14:00",
+      "status": "waitlist",
+      "reason": "Highest-ranked available waitlist customer who preapproved 14:00."
+    },
+    {
+      "visit_id": "V10",
+      "customer": "C10",
+      "technician": "T2",
+      "slot": "16:00",
+      "status": "scheduled",
+      "reason": "Customer provided all details and selected the existing time."
+    },
+    {
+      "visit_id": "V07",
+      "customer": "C07",
+      "technician": "T3",
+      "slot": "10:00",
+      "status": "held",
+      "reason": "The customer's question has no matching FAQ or price entry."
+    },
+    {
+      "visit_id": "V05",
+      "customer": "C05",
+      "technician": "T3",
+      "slot": "12:00",
+      "status": "held",
+      "reason": "All technicians are reserved at 10:00."
+    },
+    {
+      "visit_id": "V08",
+      "customer": "C08",
+      "technician": "T3",
+      "slot": "14:00",
+      "status": "held",
+      "reason": "Customer opted out. Review the visit without an automated callback."
+    }
+  ],
+  "remaining_waiting_list": [
+    {
+      "id": "W03",
+      "customer": "C13",
+      "rank": 3,
+      "slots": [
+        "16:00"
+      ],
+      "preapproved": true
+    },
+    {
+      "id": "W04",
+      "customer": "C14",
+      "rank": 4,
+      "slots": [
+        "12:00",
+        "14:00"
+      ],
+      "preapproved": true
+    }
+  ]
+}

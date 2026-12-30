@@ -1,0 +1,274 @@
+{
+  "status": "successful",
+  "run_id": "10ffb60d-2e2c-4ac0-b183-ba4cf9204c7d",
+  "decision": {
+    "action": "confirmed",
+    "reason": "Customer provided all details and selected the existing time.",
+    "status": "scheduled",
+    "human": false,
+    "priority": "normal",
+    "technician": "T2",
+    "slot": "16:00",
+    "suppress_calls": false
+  },
+  "error": null,
+  "trace": {
+    "id": "10ffb60d-2e2c-4ac0-b183-ba4cf9204c7d",
+    "name": "Successful mock call",
+    "start_time": "2026-12-30T17:31:00.850479Z",
+    "run_type": "chain",
+    "end_time": "2026-12-30T17:31:00.853816Z",
+    "extra": {
+      "metadata": {
+        "ls_integration": "langgraph"
+      }
+    },
+    "events": [
+      {
+        "name": "start",
+        "time": "2026-12-30T17:31:00.850479Z"
+      },
+      {
+        "name": "end",
+        "time": "2026-12-30T17:31:00.853816Z"
+      }
+    ],
+    "inputs": {
+      "visit": {
+        "id": "V10",
+        "customer": "C10",
+        "technician": "T2",
+        "slot": "16:00",
+        "key": "1",
+        "replies": [
+          "What is the inspection fee?",
+          "Dryer won't start; near the post office; 16:00"
+        ]
+      },
+      "schedule": [],
+      "technicians": [
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    "outputs": {
+      "visit": {
+        "id": "V10",
+        "customer": "C10",
+        "technician": "T2",
+        "slot": "16:00",
+        "key": "1",
+        "replies": [
+          "What is the inspection fee?",
+          "Dryer won't start; near the post office; 16:00"
+        ]
+      },
+      "schedule": [],
+      "technicians": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "outcome": "confirm",
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "Pressed 1"
+        },
+        {
+          "speaker": "agent",
+          "text": "Thanks. Let's confirm the visit details."
+        },
+        {
+          "speaker": "agent",
+          "text": "Please tell me the appliance problem, a nearby landmark, and your preferred time (10:00, 12:00, 14:00, or 16:00). हिंदी या English में जवाब दें।"
+        },
+        {
+          "speaker": "customer",
+          "text": "What is the inspection fee?"
+        },
+        {
+          "speaker": "agent",
+          "text": "The inspection fee is ₹299. The technician quotes parts and labour after inspection."
+        },
+        {
+          "speaker": "customer",
+          "text": "Dryer won't start; near the post office; 16:00"
+        },
+        {
+          "speaker": "agent",
+          "text": "Your visit is confirmed for 16:00."
+        }
+      ],
+      "answers": [
+        {
+          "question": "What is the inspection fee?",
+          "answer": "The inspection fee is ₹299. The technician quotes parts and labour after inspection.",
+          "source": "inspection-fee"
+        }
+      ],
+      "details": {
+        "language": "en",
+        "problem": "Dryer won't start",
+        "landmark": "near the post office",
+        "preferred_slot": "16:00",
+        "vague_time": false,
+        "unavailable": false,
+        "urgent": false,
+        "do_not_call": false
+      },
+      "decision": {
+        "action": "confirmed",
+        "reason": "Customer provided all details and selected the existing time.",
+        "status": "scheduled",
+        "human": false,
+        "priority": "normal",
+        "technician": "T2",
+        "slot": "16:00",
+        "suppress_calls": false
+      }
+    },
+    "tags": [
+      "mock-data",
+      "successful"
+    ],
+    "attachments": {},
+    "session_name": "default",
+    "dotted_order": "20261230T173100850479Z10ffb60d-2e2c-4ac0-b183-ba4cf9204c7d",
+    "trace_id": "10ffb60d-2e2c-4ac0-b183-ba4cf9204c7d",
+    "dangerously_allow_filesystem": false
+  },
+  "child_runs": [
+    {
+      "id": "01a2c801-5774-73df-9c38-7fb24eb04de2",
+      "name": "Retrieve FAQ passage",
+      "start_time": "2026-12-30T17:31:00.852233Z",
+      "run_type": "chain",
+      "end_time": "2026-12-30T17:31:00.852498Z",
+      "extra": {
+        "metadata": {
+          "ls_integration": "langgraph",
+          "langgraph_step": 2,
+          "langgraph_node": "detail",
+          "langgraph_triggers": [
+            "branch:to:detail"
+          ],
+          "langgraph_path": [
+            "__pregel_pull",
+            "detail"
+          ],
+          "langgraph_checkpoint_ns": "detail:c9a202a5-9747-bd59-599b-cb7121ebe57a",
+          "checkpoint_ns": "detail:c9a202a5-9747-bd59-599b-cb7121ebe57a"
+        }
+      },
+      "events": [
+        {
+          "name": "start",
+          "time": "2026-12-30T17:31:00.852233Z"
+        },
+        {
+          "name": "end",
+          "time": "2026-12-30T17:31:00.852498Z"
+        }
+      ],
+      "inputs": {
+        "input": "What is the inspection fee?"
+      },
+      "outputs": {
+        "output": [
+          {
+            "id": "inspection-fee",
+            "metadata": {
+              "id": "inspection-fee",
+              "match": [
+                "inspection fee",
+                "inspection charge",
+                "diagnostic fee",
+                "diagnostic charge",
+                "जांच शुल्क",
+                "जाँच शुल्क"
+              ],
+              "en": "The inspection fee is ₹299. The technician quotes parts and labour after inspection.",
+              "hi": "जाँच शुल्क ₹299 है। तकनीशियन जाँच के बाद पुर्ज़ों और मज़दूरी की कीमत बताएगा।"
+            },
+            "page_content": "The inspection fee is ₹299. The technician quotes parts and labour after inspection.",
+            "type": "Document"
+          }
+        ]
+      },
+      "tags": [
+        "seq:step:1",
+        "mock-data",
+        "successful"
+      ],
+      "attachments": {},
+      "session_name": "default",
+      "dotted_order": "20261230T173100852233Z01a2c801-5774-73df-9c38-7fb24eb04de2",
+      "trace_id": "01a2c801-5774-73df-9c38-7fb24eb04de2",
+      "dangerously_allow_filesystem": false
+    },
+    {
+      "id": "01a2c801-5774-73df-9c38-7fb393c4a084",
+      "name": "RunnableSequence",
+      "start_time": "2026-12-30T17:31:00.852687Z",
+      "run_type": "chain",
+      "end_time": "2026-12-30T17:31:00.853340Z",
+      "extra": {
+        "metadata": {
+          "ls_integration": "langgraph",
+          "langgraph_step": 2,
+          "langgraph_node": "detail",
+          "langgraph_triggers": [
+            "branch:to:detail"
+          ],
+          "langgraph_path": [
+            "__pregel_pull",
+            "detail"
+          ],
+          "langgraph_checkpoint_ns": "detail:c9a202a5-9747-bd59-599b-cb7121ebe57a",
+          "checkpoint_ns": "detail:c9a202a5-9747-bd59-599b-cb7121ebe57a"
+        }
+      },
+      "events": [
+        {
+          "name": "start",
+          "time": "2026-12-30T17:31:00.852687Z"
+        },
+        {
+          "name": "end",
+          "time": "2026-12-30T17:31:00.853340Z"
+        }
+      ],
+      "inputs": {
+        "reply": "Dryer won't start; near the post office; 16:00"
+      },
+      "outputs": {
+        "output": {
+          "language": "en",
+          "problem": "Dryer won't start",
+          "landmark": "near the post office",
+          "preferred_slot": "16:00",
+          "vague_time": false,
+          "unavailable": false,
+          "urgent": false,
+          "do_not_call": false
+        }
+      },
+      "tags": [
+        "seq:step:1",
+        "mock-data",
+        "successful"
+      ],
+      "attachments": {},
+      "session_name": "default",
+      "dotted_order": "20261230T173100852687Z01a2c801-5774-73df-9c38-7fb393c4a084",
+      "trace_id": "01a2c801-5774-73df-9c38-7fb393c4a084",
+      "dangerously_allow_filesystem": false
+    }
+  ]
+}

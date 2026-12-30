@@ -1,0 +1,26 @@
+[
+  {
+    "id": "inspection-fee",
+    "match": ["inspection fee", "inspection charge", "diagnostic fee", "diagnostic charge", "जांच शुल्क", "जाँच शुल्क"],
+    "en": "The inspection fee is ₹299. The technician quotes parts and labour after inspection.",
+    "hi": "जाँच शुल्क ₹299 है। तकनीशियन जाँच के बाद पुर्ज़ों और मज़दूरी की कीमत बताएगा।"
+  },
+  {
+    "id": "visit-fee",
+    "match": ["visit fee", "visit charge", "callout fee", "विज़िट शुल्क", "घर आने का शुल्क"],
+    "en": "The visit fee is ₹199 when a customer declines inspection after the technician arrives.",
+    "hi": "तकनीशियन के पहुँचने पर जाँच से मना करने पर विज़िट शुल्क ₹199 है।"
+  },
+  {
+    "id": "payment",
+    "match": ["how can i pay", "payment methods", "pay by upi", "भुगतान कैसे", "यूपीआई"],
+    "en": "You can pay by UPI or cash after the visit.",
+    "hi": "विज़िट के बाद यूपीआई या नकद से भुगतान कर सकते हैं।"
+  },
+  {
+    "id": "arrival",
+    "match": ["arrival notification", "call before arriving", "call before arrival", "आने से पहले फ़ोन", "पहुँचने से पहले"],
+    "en": "The technician calls before arriving in the booked window.",
+    "hi": "तकनीशियन तय समय में पहुँचने से पहले फ़ोन करेगा।"
+  }
+]

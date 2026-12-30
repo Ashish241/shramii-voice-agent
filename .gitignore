@@ -1,0 +1,7 @@
+.venv/
+.env
+.uv-cache/
+.work/
+__pycache__/
+*.pyc
+/repair-visit-demo.mp4

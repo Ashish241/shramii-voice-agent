@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660" role="img" aria-labelledby="title desc">
+  <title id="title">Repair visit agent flow</title>
+  <desc id="desc">Calling routes confirm and reschedule through detail extraction. Every route reaches the decision and can hand off to a human. The batch produces the final schedule afterward.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#487367"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="660" rx="26" fill="#f3f8f5"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#15352d">
+    <text x="66" y="75" font-size="38" font-weight="700">Repair visit agent flow</text>
+    <text x="67" y="111" font-size="20" fill="#486961">LangGraph runs one call per visit. The batch assigns released windows after all calls.</text>
+    <g stroke="#8eafa3" stroke-width="1.5" fill="#fff">
+      <rect x="65" y="164" width="270" height="113" rx="14"/>
+      <rect x="414" y="164" width="270" height="113" rx="14"/>
+      <rect x="764" y="164" width="270" height="113" rx="14"/>
+      <rect x="764" y="364" width="270" height="116" rx="14"/>
+      <rect x="414" y="364" width="270" height="116" rx="14"/>
+    </g>
+    <g font-size="22" font-weight="700">
+      <text x="84" y="205">Calling</text><text x="433" y="205">Detail</text><text x="783" y="205">Decision</text>
+      <text x="783" y="405">Human handoff</text><text x="433" y="405">Call completed</text>
+    </g>
+    <g font-size="16" fill="#486961">
+      <text x="84" y="235">Log key or no answer</text><text x="84" y="258">Reply to the menu choice</text>
+      <text x="433" y="235">Extract bilingual JSON</text><text x="433" y="258">Answer from FAQ passages</text>
+      <text x="783" y="235">Check policy and occupancy</text><text x="783" y="258">Record action and reason</text>
+      <text x="783" y="435">Queue for dispatcher review</text><text x="783" y="458">Preserve reason and priority</text>
+      <text x="433" y="435">Audit outcome and transcript</text><text x="433" y="458">Return to the batch runner</text>
+    </g>
+    <g stroke="#487367" stroke-width="2.4" fill="none" marker-end="url(#arrow)">
+      <path d="M335 220H409"/><path d="M684 220H759"/><path d="M899 277V359"/>
+      <path d="M199 277V320H774Q790 320 790 303V282"/>
+      <path d="M764 422H689"/><path d="M823 277V346H548V359"/>
+      <path d="M548 480V533" />
+    </g>
+    <g font-size="15" fill="#486961">
+      <text x="338" y="210">1 or 3</text>
+      <text x="220" y="309">Cancel, invalid key, no answer, or suppressed</text>
+      <text x="912" y="332">Review needed</text>
+      <text x="615" y="369">No review needed</text>
+    </g>
+    <rect x="212" y="539" width="672" height="66" rx="14" fill="#15352d"/>
+    <text x="548" y="579" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">Batch applies visit changes and fills released slots from the waiting list</text>
+  </g>
+</svg>
